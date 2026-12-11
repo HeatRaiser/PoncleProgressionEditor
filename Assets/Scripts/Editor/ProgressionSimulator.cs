@@ -36,6 +36,7 @@ public static class ProgressionSimulator
         return results;
     }
 
+    // The simulated player will always buy the producer that gives the best mana per second per cost ratio
     private static int FindBestPurchase(EconomyState state, int clicksPerSecond)
     {
         int bestIndex = -1;
