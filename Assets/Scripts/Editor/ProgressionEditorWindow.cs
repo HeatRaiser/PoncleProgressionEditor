@@ -45,10 +45,7 @@ public class ProgressionEditorWindow : EditorWindow
         DrawRestoreDefaults();
 
         if (serializedEconomy.ApplyModifiedProperties())
-        {
-            results = null;
             economy.NotifyConfigChanged();
-        }
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Purchase price preview", EditorStyles.boldLabel);
@@ -70,13 +67,8 @@ public class ProgressionEditorWindow : EditorWindow
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Progression simulation", EditorStyles.boldLabel);
 
-        EditorGUI.BeginChangeCheck();
-
         simulationMinutes = EditorGUILayout.IntSlider("Duration (minutes)", simulationMinutes, 1, 120);
         clicksPerSecond = EditorGUILayout.IntSlider("Clicks per second", clicksPerSecond, 1, 20);
-
-        if (EditorGUI.EndChangeCheck())
-            results = null;
 
         for (int i = 0; i < economy.producers.Count; i++)
         {
@@ -97,7 +89,7 @@ public class ProgressionEditorWindow : EditorWindow
             return;
 
         EditorGUILayout.Space();
-        EditorGUILayout.LabelField("Simulation results", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField("Last Simulation results", EditorStyles.boldLabel);
 
         EditorGUILayout.BeginHorizontal();
         EditorGUILayout.LabelField("Producer", EditorStyles.boldLabel);
